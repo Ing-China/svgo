@@ -1,0 +1,36 @@
+Remove unused namespace declarations from nested elements, keeping those used
+inside the subtree of the element that declares them.
+
+===
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:a="http://a.example/">
+    <g xmlns:a="http://a.example/" xmlns:b="http://b.example/" xmlns:c="http://c.example/">
+        <rect a:attr="val" width="10" height="10"/>
+        <g>
+            <c:elem/>
+        </g>
+    </g>
+    <g xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd">
+        <rect width="10" height="10"/>
+    </g>
+    <foreignObject width="10" height="10">
+        <div xmlns="http://www.w3.org/1999/xhtml" xmlns:x="http://x.example/" x:attr="val"/>
+    </foreignObject>
+</svg>
+
+@@@
+
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g xmlns:a="http://a.example/" xmlns:c="http://c.example/">
+        <rect a:attr="val" width="10" height="10"/>
+        <g>
+            <c:elem/>
+        </g>
+    </g>
+    <g>
+        <rect width="10" height="10"/>
+    </g>
+    <foreignObject width="10" height="10">
+        <div xmlns="http://www.w3.org/1999/xhtml" xmlns:x="http://x.example/" x:attr="val"/>
+    </foreignObject>
+</svg>

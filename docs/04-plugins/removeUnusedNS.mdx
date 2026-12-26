@@ -4,10 +4,4 @@ svgo:
   pluginId: removeUnusedNS
 ---
 
-Removes unused namespace declarations from the document.
-
-:::caution
-
-This plugin currently only removes unused namespaces from the top-most `<svg>` element. It does not check for unused namespaces that may be present in child elements further down the document.
-
-:::
+Removes unused namespace declarations from the document. A declaration is kept if its prefix is used by an element or attribute name within the element that declares it.
