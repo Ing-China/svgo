@@ -1,0 +1,44 @@
+Remove fill and stroke from foreignObject, as they have no effect on it,
+unless it contains SVG content that inherits them.
+
+===
+
+<svg xmlns="http://www.w3.org/2000/svg">
+    <foreignObject x="10" y="10" width="100" height="50" fill="#E6E6E6" fill-opacity=".5" stroke="red" stroke-width="2">
+        <h1 xmlns="http://www.w3.org/1999/xhtml">Welcome to my page!</h1>
+    </foreignObject>
+    <foreignObject x="10" y="60" width="100" height="50" fill="#E6E6E6" stroke="red">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+            <svg xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="5"/>
+            </svg>
+        </div>
+    </foreignObject>
+    <foreignObject x="10" y="110" width="100" height="50" fill="#E6E6E6">
+        <svg>
+            <circle cx="10" cy="10" r="5"/>
+        </svg>
+    </foreignObject>
+</svg>
+
+@@@
+
+<svg xmlns="http://www.w3.org/2000/svg">
+    <foreignObject x="10" y="10" width="100" height="50">
+        <h1 xmlns="http://www.w3.org/1999/xhtml">
+            Welcome to my page!
+        </h1>
+    </foreignObject>
+    <foreignObject x="10" y="60" width="100" height="50" fill="#E6E6E6" stroke="red">
+        <div xmlns="http://www.w3.org/1999/xhtml">
+            <svg xmlns="http://www.w3.org/2000/svg">
+                <circle cx="10" cy="10" r="5"/>
+            </svg>
+        </div>
+    </foreignObject>
+    <foreignObject x="10" y="110" width="100" height="50" fill="#E6E6E6">
+        <svg>
+            <circle cx="10" cy="10" r="5"/>
+        </svg>
+    </foreignObject>
+</svg>

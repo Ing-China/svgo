@@ -2,7 +2,7 @@ import { detachNodeFromParent } from '../lib/xast.js';
 import { visit, visitSkip } from '../lib/util/visit.js';
 import { collectStylesheet, computeStyle } from '../lib/style.js';
 import { hasScripts } from '../lib/svgo/tools.js';
-import { elemsGroups } from './_collections.js';
+import { elems, elemsGroups } from './_collections.js';
 
 /**
  * @typedef RemoveUselessStrokeAndFillParams
@@ -52,6 +52,20 @@ export const fn = (root, params) => {
         // id attribute deoptimize the whole subtree
         if (node.attributes.id != null) {
           return visitSkip;
+        }
+        // fill and stroke only apply to shapes and text content elements,
+        // so on foreignObject they only matter when inherited by SVG content
+        if (node.name === 'foreignObject' && !hasSvgDescendant(node)) {
+          for (const name of Object.keys(node.attributes)) {
+            if (
+              (removeStroke &&
+                (name === 'stroke' || name.startsWith('stroke-'))) ||
+              (removeFill && (name === 'fill' || name.startsWith('fill-')))
+            ) {
+              delete node.attributes[name];
+            }
+          }
+          return;
         }
         if (!elemsGroups.shape.has(node.name)) {
           return;
@@ -144,3 +158,18 @@ export const fn = (root, params) => {
     },
   };
 };
+
+/**
+ * Check if any descendant may be SVG content, such as a nested `<svg>`,
+ * which inherits fill and stroke from the foreignObject.
+ *
+ * @param {import('../lib/types.js').XastElement} node
+ * @returns {boolean}
+ */
+const hasSvgDescendant = (node) =>
+  node.children.some(
+    (child) =>
+      child.type === 'element' &&
+      (elems[child.name.split(':').pop() ?? ''] != null ||
+        hasSvgDescendant(child)),
+  );
